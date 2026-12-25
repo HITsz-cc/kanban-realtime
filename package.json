@@ -1,0 +1,22 @@
+{
+  "name": "kanban-realtime",
+  "version": "1.0.0",
+  "description": "实时协作任务看板：Express + Socket.IO + SQLite",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.0",
+    "supertest": "^7.0.0"
+  }
+}

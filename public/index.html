@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>协同看板 - 实时任务协作</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%234f6ef7'/><rect x='2.5' y='3' width='3.2' height='10' rx='1' fill='white'/><rect x='6.4' y='3' width='3.2' height='7' rx='1' fill='white'/><rect x='10.3' y='3' width='3.2' height='5' rx='1' fill='white'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="auth-view" class="auth-page" hidden>
+    <form id="auth-form" class="auth-card">
+      <h1>协同看板</h1>
+      <p class="sub">多人实时同步的任务看板</p>
+      <div class="seg" id="auth-mode">
+        <button type="button" data-mode="login" class="active">登录</button>
+        <button type="button" data-mode="register">注册</button>
+      </div>
+      <input name="username" placeholder="用户名" minlength="3" maxlength="32" autocomplete="username" required>
+      <input name="displayName" class="register-only" placeholder="昵称（选填）" maxlength="30">
+      <input name="password" type="password" placeholder="密码（至少 6 位）" minlength="6" maxlength="72" autocomplete="current-password" required>
+      <button type="submit" class="btn primary" id="auth-submit">登录</button>
+      <div class="err" id="auth-error"></div>
+    </form>
+  </div>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <button id="brand" class="brand">协同看板</button>
+      <div id="board-head" class="board-head" hidden></div>
+      <div class="topbar-right">
+        <span id="me-name" class="me"></span>
+        <button id="logout" class="link-btn">退出</button>
+      </div>
+    </header>
+    <main id="page" class="page"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
